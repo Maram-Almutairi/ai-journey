@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة إلى عقل الآلة</title>
+<meta name="description" content="رحلة تعليمية تفاعلية ثلاثية الأبعاد بالعربية تشرح الذكاء الاصطناعي والخلايا العصبية وتحليل الصور بطريقة يفهمها الجميع، حتى الأطفال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="bar"><i></i></div>
+<nav id="dots" aria-label="محطات الرحلة"></nav>
+<div id="loader">جارٍ تجهيز الرحلة ثلاثية الأبعاد…</div>
+
+<main>
+
+<section class="ch hero" data-t="البداية">
+<div class="card">
+<span class="tag">رحلة تعليمية</span>
+<h1>رحلة إلى عقل الآلة</h1>
+<p class="lead">كيف تفكّر الآلات؟ كيف ترى الصور؟ وكيف تتعلّم من أخطائها مثلك تماماً؟ اركب معنا في رحلة عبر ثماني محطات، وجرّب بيدك في كل محطة.</p>
+<div class="row"><a class="btn" href="#s1">ابدأ الرحلة</a><span class="hint">مرّر للأسفل لتطير بين المحطات</span></div>
+</div>
+</section>
+
+<section class="ch" id="s1" data-t="ما هو الذكاء الاصطناعي؟">
+<div class="card">
+<span class="tag">المحطة ١</span>
+<h2>ما هو الذكاء الاصطناعي؟</h2>
+<p>الذكاء الاصطناعي هو أن نجعل الحاسوب يقوم بأشياء كانت تحتاج إلى عقل إنسان: يتعرّف على الوجوه، ويفهم الكلام، ويترجم، ويقترح عليك ما تحب.</p>
+<p>وهو حولك كل يوم، في الجوال والألعاب والخرائط.</p>
+<div class="act">
+<h3>جرّب: هل هذا ذكاء اصطناعي؟</h3>
+<div id="a1"></div>
+<p class="fb" id="a1s" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s2" data-t="كيف تتعلّم الآلة؟">
+<div class="card">
+<span class="tag">المحطة ٢</span>
+<h2>كيف تتعلّم الآلة؟ مثلك تماماً!</h2>
+<p>عندما كنت صغيراً، لم يشرح لك أحد قواعد شكل القطة. رأيت قططاً كثيرة، وكلما أخطأت صحّحك أحد، حتى صرت تعرفها من نظرة واحدة.</p>
+<p>الآلة تتعلّم بالطريقة نفسها: <b>أمثلة كثيرة + تصحيح الأخطاء</b>.</p>
+<div class="act">
+<h3>جرّب: كن أنت المعلّم</h3>
+<p class="hint">الآلة ستخمّن. أخبرها هل تخمينها صحيح أم خطأ.</p>
+<div class="teach">
+<img id="a2img" alt="صورة حيوان" width="150" height="150">
+<div>
+<p class="guess" id="a2g"></p>
+<div class="row"><button class="btn sm" id="a2y" type="button">صح</button><button class="btn sm alt" id="a2n" type="button">خطأ</button></div>
+</div>
+</div>
+<div class="meter"><span>ذكاء الآلة</span><div><i id="a2m"></i></div><b id="a2p">50%</b></div>
+<p class="fb" id="a2f" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s3" data-t="تعلّم الآلة والتعلّم العميق">
+<div class="card">
+<span class="tag">المحطة ٣</span>
+<h2>تعلّم الآلة والتعلّم العميق</h2>
+<div class="nest" aria-hidden="true"><div><span>الذكاء الاصطناعي</span><div><span>تعلّم الآلة</span><div><span>التعلّم العميق</span></div></div></div></div>
+<p>التعلّم العميق <b>جزء من</b> تعلّم الآلة، مثل الطائرة التي هي نوع من المركبات.</p>
+<ul class="two">
+<li><b>تعلّم الآلة:</b> الإنسان يخبر الآلة بما تنظر إليه، مثل: انظري إلى الأذن والشوارب.</li>
+<li><b>التعلّم العميق:</b> الآلة تكتشف وحدها ما يهم، عبر طبقات كثيرة.</li>
+</ul>
+<div class="act">
+<h3>جرّب: أي طريقة أنسب؟</h3>
+<div id="a3"></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s4" data-t="الخلية العصبية">
+<div class="card">
+<span class="tag">المحطة ٤</span>
+<h2>الخلية العصبية: تزن الأدلة</h2>
+<p>الخلية العصبية الاصطناعية وحدة صغيرة جداً. تستقبل معلومات، وتعطي كل معلومة <b>وزناً</b> حسب أهميتها، ثم تجمع وتقرر.</p>
+<div class="act">
+<h3>جرّب: هل هي قطة؟</h3>
+<p class="hint">شغّل أو أطفئ كل ملاحظة، وحرّك شريط الوزن. إذا كان المجموع 3 أو أكثر تقول الخلية: قطة.</p>
+<div id="a4"></div>
+<div class="out" id="a4o"></div>
+<p class="chal" id="a4c">تحدٍّ: اجعل الخلية تقول "قطة" حتى لو كان الحيوان ينبح!</p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s5" data-t="الشبكة العصبية">
+<div class="card">
+<span class="tag">المحطة ٥</span>
+<h2>الشبكة العصبية: فريق من الخلايا</h2>
+<p>خلية واحدة لا تكفي، فنرتّب خلايا كثيرة في <b>طبقات</b> مثل فريق:</p>
+<ul class="two">
+<li><b>الملاحظون:</b> كل واحد يلاحظ شيئاً صغيراً.</li>
+<li><b>المجمّعون:</b> يجمعون الملاحظات.</li>
+<li><b>صاحب القرار:</b> يسمع الجميع ويقرر.</li>
+</ul>
+<div class="act">
+<h3>جرّب: هل ستمطر اليوم؟</h3>
+<p class="hint">اضغط على الملاحظات. لاحظ الإشارات المضيئة في الشبكة خلفك.</p>
+<div class="chips" id="a5"></div>
+<div class="rain"><div><i id="a5b"></i></div><b id="a5o"></b></div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s6" data-t="كيف ترى الآلة الصورة؟">
+<div class="card wide">
+<span class="tag">المحطة ٦</span>
+<h2>كيف ترى الآلة الصورة؟</h2>
+<p>الحاسوب لا يرى قطة. يرى مربعات صغيرة اسمها <b>بكسلات</b>، وكل مربع رقم. ثم يبحث عن <b>الحواف</b>، وهي الأماكن التي يتغيّر فيها الرقم، فيجمعها إلى أشكال، ثم يقرر.</p>
+<div class="act">
+<h3>جرّب: ارسم، ثم شاهد بعين الآلة</h3>
+<div class="row tools">
+<span class="hint">اللون:</span>
+<button class="sw on" data-v="9" type="button" style="--c:#22272e" aria-label="أسود"></button>
+<button class="sw" data-v="4" type="button" style="--c:#8d99a6" aria-label="رمادي"></button>
+<button class="sw" data-v="0" type="button" style="--c:#eef3f7" aria-label="أبيض (ممحاة)"></button>
+<button class="btn sm alt" id="gCat" type="button">ارسم قطة</button>
+<button class="btn sm alt" id="gClr" type="button">امسح</button>
+</div>
+<div class="draw">
+<div class="grid" id="grid" dir="ltr"></div>
+<div class="modes">
+<button class="mode on" data-m="0" type="button">١. الصورة</button>
+<button class="mode" data-m="1" type="button">٢. الأرقام</button>
+<button class="mode" data-m="2" type="button">٣. الحواف</button>
+<p class="fb" id="gInfo"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s7" data-t="التدريب">
+<div class="card">
+<span class="tag">المحطة ٧</span>
+<h2>التدريب: التعلّم من الأخطاء</h2>
+<p>في البداية أوزان الشبكة عشوائية فتخطئ كثيراً. التدريب يكرر أربع خطوات آلاف المرات:</p>
+<ol class="steps"><li>تخمّن</li><li>نقارن بالجواب الصحيح</li><li>نقيس الخطأ</li><li>نعدّل الأوزان قليلاً</li></ol>
+<p>تخيّل الخطأ <b>وادياً</b>، والشبكة كرة تريد الوصول إلى قاعه، حيث الخطأ أقل ما يمكن.</p>
+<div class="act">
+<h3>جرّب: أوصل الكرة إلى قاع الوادي</h3>
+<svg id="vsvg" viewBox="0 0 600 240" role="img" aria-label="وادي الخطأ"></svg>
+<div class="row"><label for="vw" class="hint">الوزن</label><input type="range" id="vw" min="0" max="10" step="0.1" value="1.5"></div>
+<div class="row"><button class="btn sm" id="vstep" type="button">خطوة تعلّم</button><button class="btn sm alt" id="vreset" type="button">من جديد</button><b id="vout"></b></div>
+<p class="fb" id="vfb" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section class="ch" id="s8" data-t="اختبار المستكشف">
+<div class="card">
+<span class="tag">المحطة الأخيرة</span>
+<h2>اختبار المستكشف</h2>
+<p>ست أسئلة سريعة، وبعدها تحصل على شهادتك.</p>
+<div class="act" id="quiz"></div>
+<div class="cert" id="cert" hidden>
+<p class="hint">شهادة</p>
+<h3>مستكشف عقل الآلة</h3>
+<p>تشهد هذه الرحلة بأن</p>
+<p class="nm" id="cn">المستكشف</p>
+<p>أكمل الرحلة بنجاح، وتعرّف على الذكاء الاصطناعي والخلايا العصبية وتحليل الصور.</p>
+<p class="stars" id="cs"></p>
+</div>
+<div class="row" id="certCtl" hidden>
+<label for="nameIn" class="hint">اكتب اسمك</label>
+<input id="nameIn" type="text" maxlength="40" autocomplete="off">
+<button class="btn sm" id="printC" type="button">اطبع الشهادة</button>
+<button class="btn sm alt" id="again" type="button">أعد الاختبار</button>
+</div>
+</div>
+</section>
+
+</main>
+<footer>رحلة إلى عقل الآلة · محتوى تعليمي مبسّط</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
