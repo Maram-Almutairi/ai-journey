@@ -292,56 +292,6 @@ const GR = 12, GC = 14;
   draw();
 }
 
-/* ---------- Activity 8: quiz & certificate ---------- */
-{
-  const Q = [
-    ['الحاسوب يرى الصورة على شكل:', ['ألوان فقط', 'أرقام', 'كلمات'], 1],
-    ['ما هي الخلية العصبية الاصطناعية؟', ['وحدة صغيرة تجمع المعلومات وتقرر', 'سلك كهرباء', 'برنامج رسم'], 0],
-    ['الوزن الكبير يعني أن المعلومة:', ['غير مهمة', 'خاطئة', 'مهمة'], 2],
-    ['كيف تتعلّم الشبكة العصبية؟', ['تحفظ كل شيء من أول مرة', 'من أخطائها وتصحيحها', 'لا تتعلّم أبداً'], 1],
-    ['التعلّم العميق هو:', ['جزء من تعلّم الآلة', 'شيء منفصل تماماً', 'نوع من الألعاب'], 0],
-    ['أول شيء تكتشفه الشبكة في الصورة:', ['اسم الحيوان', 'الحواف والخطوط', 'عمر الحيوان'], 1]
-  ];
-  const box = $('quiz'), cert = $('cert'), ctl = $('certCtl'), nameIn = $('nameIn');
-  let i = 0, score = 0;
-  const show = () => {
-    box.innerHTML = '';
-    if (i >= Q.length) return finish();
-    const [q, opts, ans] = Q[i];
-    const p = document.createElement('p'); p.className = 'qp'; p.textContent = 'السؤال ' + (i + 1) + ' من ' + Q.length;
-    const h = document.createElement('p'); h.className = 'qq'; h.textContent = q;
-    const o = document.createElement('div'); o.className = 'qo';
-    const fb = document.createElement('p'); fb.className = 'fb';
-    let done = false;
-    opts.forEach((t, k) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = t;
-      b.addEventListener('click', () => {
-        if (done) return; done = true;
-        const ok = k === ans; if (ok) score++;
-        b.classList.add(ok ? 'ok' : 'no');
-        if (!ok) o.children[ans].classList.add('ok');
-        fb.textContent = ok ? 'إجابة صحيحة!' : 'الإجابة الصحيحة باللون الأخضر.';
-        setTimeout(() => { i++; show(); }, 1300);
-      });
-      o.appendChild(b);
-    });
-    box.append(p, h, o, fb);
-  };
-  const finish = () => {
-    const h = document.createElement('p'); h.className = 'qq';
-    h.textContent = 'انتهى الاختبار! نتيجتك ' + score + ' من ' + Q.length;
-    box.appendChild(h);
-    const stars = Math.max(1, Math.round(score / 2));
-    $('cs').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    cert.hidden = false; ctl.hidden = false;
-    S.burst = performance.now();
-  };
-  nameIn.addEventListener('input', () => { $('cn').textContent = nameIn.value.trim() || 'المستكشف'; });
-  $('printC').addEventListener('click', () => window.print());
-  $('again').addEventListener('click', () => { i = 0; score = 0; cert.hidden = true; ctl.hidden = true; show(); });
-  show();
-}
-
 /* ---------- Progress & active station ---------- */
 let active = 0, blend = 0;
 const scrollState = () => {
@@ -352,7 +302,7 @@ const scrollState = () => {
   const f = Math.min(1, Math.max(0, (y - s.offsetTop) / s.offsetHeight));
   const t = Math.min(1, Math.max(0, (f - 0.6) / 0.4));
   blend = i < sections.length - 1 ? t * t * (3 - 2 * t) : 0;
-  if (i !== active) { active = i; }
+  if (i !== active) { active = i; if (i === sections.length - 1) S.burst = performance.now(); }
   document.querySelectorAll('#dots a').forEach((a, k) => a.classList.toggle('on', k === i));
   const max = document.documentElement.scrollHeight - innerHeight;
   $('bar').firstElementChild.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
@@ -676,7 +626,6 @@ function build(THREE) {
     for (let i = 0; i < 10; i++) { const r = i % 2 ? 1.2 : 2.8, a = i / 10 * Math.PI * 2 + Math.PI / 2; const x = Math.cos(a) * r, y = Math.sin(a) * r; i ? sh.lineTo(x, y) : sh.moveTo(x, y); }
     const star = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: true, bevelSize: 0.15, bevelThickness: 0.15, bevelSegments: 2 }), new THREE.MeshStandardMaterial({ color: 0xffd23f, emissive: 0xb08900, emissiveIntensity: 0.5, metalness: 0.6, roughness: 0.25 }));
     star.geometry.center(); G[8].add(star);
-    const l = label('أحسنت أيها المستكشف!', '#ffffff', 0.9); l.position.y = -4; G[8].add(l);
     const n = 700, cp = new Float32Array(n * 3), cc = new Float32Array(n * 3), vel = new Float32Array(n * 3);
     const pal = ['#ff6b6b', '#ffd23f', '#3ddc97', '#4cc9f0', '#c77dff'].map(c => new THREE.Color(c));
     for (let i = 0; i < n; i++) { const c = pal[i % 5]; cc.set([c.r, c.g, c.b], i * 3); cp[i * 3 + 1] = -999; }
